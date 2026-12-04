@@ -1,0 +1,22 @@
+Student: Asfund Ali
+Assignment 2: Serve a Machine Learning Model Using FastAPI
+
+$ curl http://127.0.0.1:8000/
+{"message":"Welcome to the Diabetes Prediction API"}
+
+$ curl http://127.0.0.1:8000/health
+{"status":"healthy","model_loaded":true}
+
+$ curl http://127.0.0.1:8000/model
+{"model_name":"Random Forest","task":"Diabetes classification","features":["age","sex","bmi","systolic_bp","diastolic_bp","fasting_glucose","hba1c","fasting_insulin","total_cholesterol","hdl","ldl","triglycerides","smoker","physically_active","family_history_diabetes"],"metrics":{"accuracy":1.0,"precision":1.0,"recall":1.0},"preprocessing":"Min-Max scaling fitted on Assignment 1 training data"}
+
+$ curl -X POST http://127.0.0.1:8000/predict -H 'Content-Type: application/json' -d '{valid patient}'
+{"model_name":"Random Forest","predicted_class":1,"prediction_label":"Diabetes","probability_diabetes":1.0}
+
+$ curl -X POST /predict with invalid age=500
+HTTP 422
+{"detail":[{"type":"less_than_equal","loc":["body","age"],"msg":"Input should be less than or equal to 120","input":500,"ctx":{"le":120}}]}
+
+$ curl -X POST /predict with missing bmi
+HTTP 422
+{"detail":[{"type":"missing","loc":["body","bmi"],"msg":"Field required","input":{"age":45,"sex":1,"systolic_bp":130,"diastolic_bp":85,"fasting_glucose":140,"hba1c":6.9,"fasting_insulin":18.5,"total_cholesterol":190,"hdl":45,"ldl":110,"triglycerides":170,"smoker":0,"physically_active":1,"family_history_diabetes":1}}]}
